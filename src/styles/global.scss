@@ -1,0 +1,66 @@
+@use "variables" as *;
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: $bg-canvas;
+  color: $text-primary;
+  font-family: $font-body;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba($accent-green, 0.35);
+  color: $text-primary;
+}
+
+a {
+  color: $accent-green;
+  text-decoration: none;
+  &:hover {
+    color: lighten($accent-green, 10%);
+  }
+}
+
+.mono {
+  font-family: $font-mono;
+}
+
+.section-eyebrow {
+  font-family: $font-mono;
+  color: $accent-green;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+}
+
+.section-title {
+  font-family: $font-mono;
+  font-weight: 700;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  color: $text-primary;
+  margin-bottom: $space-4;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+/* إمكانية الوصول: احترام تفضيل تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

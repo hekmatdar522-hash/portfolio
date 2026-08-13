@@ -1,0 +1,67 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.skills {
+  @include section-padding;
+
+  .skills-file {
+    @include editor-window;
+    max-width: 520px;
+    margin-bottom: $space-5;
+  }
+
+  .file-titlebar {
+    @include editor-titlebar;
+    color: $accent-amber;
+
+    &::before {
+      content: "{ }";
+      margin-inline-end: $space-1;
+    }
+  }
+
+  .file-body {
+    padding: $space-4;
+    margin: 0;
+    color: $accent-green;
+    font-size: 0.9rem;
+    white-space: pre-wrap;
+    overflow-x: auto;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: $space-3;
+
+    @media (max-width: $bp-lg) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .skill-card {
+    background: $bg-panel;
+    border: 1px solid $border-subtle;
+    border-radius: $radius-sm;
+    padding: $space-3;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+
+    &:hover {
+      border-color: $accent-green;
+      transform: translateY(-2px);
+    }
+
+    .skill-name {
+      color: $text-primary;
+      font-weight: 600;
+    }
+
+    .skill-note {
+      color: $text-secondary;
+      font-size: 0.85rem;
+    }
+  }
+}

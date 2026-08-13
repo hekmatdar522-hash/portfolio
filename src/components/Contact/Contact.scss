@@ -1,0 +1,93 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.contact {
+  @include section-padding;
+
+  .contact-terminal {
+    @include editor-window;
+    max-width: 620px;
+  }
+
+  .terminal-titlebar {
+    @include editor-titlebar;
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot-red {
+      background: #ff5f56;
+    }
+    .dot-yellow {
+      background: #ffbd2e;
+    }
+    .dot-green {
+      background: #27c93f;
+    }
+    .terminal-path {
+      margin-inline-start: auto;
+      color: $text-muted;
+    }
+  }
+
+  .terminal-body {
+    padding: $space-4;
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: $text-secondary;
+      font-size: 0.85rem;
+
+      .prompt {
+        color: $accent-green;
+      }
+    }
+
+    input,
+    textarea {
+      background: $bg-canvas;
+      border: 1px solid $border-subtle;
+      border-radius: $radius-sm;
+      padding: 0.6rem 0.8rem;
+      color: $text-primary;
+      font-family: $font-mono;
+      font-size: 0.9rem;
+      resize: vertical;
+      @include focus-ring;
+
+      &::placeholder {
+        color: $text-muted;
+      }
+    }
+
+    .send-btn {
+      align-self: flex-start;
+      background: $accent-green;
+      color: #0d1117;
+      font-weight: 700;
+      border: none;
+      border-radius: $radius-sm;
+      padding: 0.6rem 1.4rem;
+      cursor: pointer;
+      @include focus-ring;
+
+      &:hover {
+        background: lighten($accent-green, 8%);
+      }
+    }
+
+    .success-line {
+      color: $accent-green;
+      font-size: 0.85rem;
+      margin: 0;
+    }
+  }
+}

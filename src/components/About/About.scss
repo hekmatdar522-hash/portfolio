@@ -1,0 +1,38 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.about {
+  @include section-padding;
+
+  .about-file {
+    @include editor-window;
+    max-width: 760px;
+  }
+
+  .file-titlebar {
+    @include editor-titlebar;
+    color: $accent-purple;
+
+    &::before {
+      content: "📄";
+      margin-inline-end: $space-1;
+    }
+  }
+
+  .file-body {
+    padding: $space-4;
+    color: $text-secondary;
+    font-size: 1.02rem;
+
+    p {
+      margin-bottom: $space-3;
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    strong {
+      color: $text-primary;
+    }
+  }
+}

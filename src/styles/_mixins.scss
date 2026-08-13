@@ -1,0 +1,56 @@
+@use "variables" as *;
+
+// نافذة كود بأسلوب المحرر (تُستخدم في أكثر من component)
+@mixin editor-window {
+  background: $bg-panel;
+  border: 1px solid $border-subtle;
+  border-radius: $radius-md;
+  box-shadow: $shadow-panel;
+  overflow: hidden;
+}
+
+@mixin editor-titlebar {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-2 $space-3;
+  background: $bg-panel-alt;
+  border-bottom: 1px solid $border-subtle;
+  font-family: $font-mono;
+  font-size: 0.8rem;
+  color: $text-secondary;
+}
+
+@mixin traffic-lights {
+  display: flex;
+  gap: 6px;
+  span {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  span:nth-child(1) {
+    background: #ff5f56;
+  }
+  span:nth-child(2) {
+    background: #ffbd2e;
+  }
+  span:nth-child(3) {
+    background: #27c93f;
+  }
+}
+
+@mixin section-padding {
+  padding: $space-6 0;
+  @media (max-width: $bp-md) {
+    padding: $space-5 0;
+  }
+}
+
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid $accent-green;
+    outline-offset: 3px;
+  }
+}

@@ -1,0 +1,86 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.dev-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba($bg-canvas, 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid $border-subtle;
+  padding: $space-2 0;
+
+  .brand {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: $text-primary;
+
+    .brand-bracket {
+      color: $accent-green;
+    }
+
+    &:hover {
+      color: $text-primary;
+    }
+  }
+
+  .toggle-btn {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: transparent;
+    border: 1px solid $border-subtle;
+    border-radius: $radius-sm;
+    padding: 8px 10px;
+    cursor: pointer;
+    @include focus-ring;
+
+    span {
+      width: 18px;
+      height: 2px;
+      background: $text-primary;
+      display: block;
+    }
+  }
+
+  .nav-links {
+    display: flex;
+    gap: $space-4;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    a {
+      color: $text-secondary;
+      font-size: 0.9rem;
+      transition: color 0.15s ease;
+      @include focus-ring;
+
+      &:hover {
+        color: $accent-green;
+      }
+    }
+  }
+
+  @media (max-width: $bp-md) {
+    .toggle-btn {
+      display: flex;
+    }
+
+    .nav-links {
+      position: absolute;
+      inset-inline: 0;
+      top: 100%;
+      flex-direction: column;
+      background: $bg-panel;
+      border-bottom: 1px solid $border-subtle;
+      padding: $space-3;
+      gap: $space-2;
+      display: none;
+
+      &.is-open {
+        display: flex;
+      }
+    }
+  }
+}

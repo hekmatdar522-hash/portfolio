@@ -1,0 +1,134 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.hero {
+  @include section-padding;
+  padding-top: $space-6;
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: $space-5;
+    align-items: center;
+
+    @media (max-width: $bp-lg) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .hero-text {
+    h1 {
+      font-family: $font-mono;
+      font-weight: 800;
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      line-height: 1.25;
+      margin: $space-2 0 $space-3;
+
+      .accent {
+        color: $accent-green;
+      }
+    }
+  }
+
+  .hero-desc {
+    color: $text-secondary;
+    font-size: 1.05rem;
+    max-width: 46ch;
+    margin-bottom: $space-4;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: $space-3;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary-dev {
+    background: $accent-green;
+    color: #0d1117;
+    font-weight: 700;
+    border: 1px solid $accent-green;
+    border-radius: $radius-sm;
+    padding: 0.7rem 1.4rem;
+    @include focus-ring;
+
+    &:hover {
+      background: lighten($accent-green, 8%);
+      color: #0d1117;
+    }
+  }
+
+  .btn-outline-dev {
+    background: transparent;
+    color: $text-primary;
+    border: 1px solid $border-subtle;
+    border-radius: $radius-sm;
+    padding: 0.7rem 1.4rem;
+    @include focus-ring;
+
+    &:hover {
+      border-color: $accent-green;
+      color: $accent-green;
+    }
+  }
+
+  .hero-terminal {
+    @include editor-window;
+  }
+
+  .terminal-titlebar {
+    @include editor-titlebar;
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot-red {
+      background: #ff5f56;
+    }
+    .dot-yellow {
+      background: #ffbd2e;
+    }
+    .dot-green {
+      background: #27c93f;
+    }
+    .terminal-path {
+      margin-inline-start: auto;
+      color: $text-muted;
+      font-size: 0.75rem;
+    }
+  }
+
+  .terminal-body {
+    padding: $space-4;
+    min-height: 180px;
+    font-size: 0.95rem;
+
+    .prompt {
+      color: $accent-green;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 1.1em;
+      background: $text-primary;
+      margin-inline-start: 4px;
+      vertical-align: middle;
+      animation: blink 1s steps(1) infinite;
+    }
+
+    .output-line {
+      color: $text-secondary;
+      margin: $space-1 0 0;
+    }
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,44 @@
+// ============================================
+// Design Tokens — مستوحاة من ألوان واجهة GitHub
+// ============================================
+
+// الألوان
+$bg-canvas: #0d1117; // خلفية أساسية (GitHub dark canvas)
+$bg-panel: #161b22; // خلفية البطاقات / نوافذ الكود
+$bg-panel-alt: #1c2129;
+$border-subtle: #30363d;
+
+$text-primary: #e6edf3;
+$text-secondary: #8b949e;
+$text-muted: #6e7681;
+
+$accent-green: #3fb950; // لون "commit / merged" في GitHub
+$accent-purple: #a371f7; // لون "PR مدمج" في GitHub
+$accent-amber: #d29922; // لون تحذير / تمييز
+
+// المسافات
+$space-1: 0.4rem;
+$space-2: 0.8rem;
+$space-3: 1.6rem;
+$space-4: 2.4rem;
+$space-5: 4rem;
+$space-6: 6.4rem;
+
+// الخطوط
+$font-mono: "JetBrains Mono", "Courier New", monospace;
+$font-body:
+  "Inter",
+  -apple-system,
+  BlinkMacSystemFont,
+  sans-serif;
+
+// نصف القطر والظلال
+$radius-sm: 6px;
+$radius-md: 10px;
+$shadow-panel: 0 8px 24px rgba(0, 0, 0, 0.35);
+
+// نقاط الكسر (Breakpoints)
+$bp-sm: 576px;
+$bp-md: 768px;
+$bp-lg: 992px;
+$bp-xl: 1200px;
